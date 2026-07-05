@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayOne Choice - 新しい選択の記録</title>
+    <meta name="description" content="日々の新しい選択や挑戦を美しく記録し、自己成長を可視化するWebアプリケーション">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ヘッダー -->
+        <header class="app-header">
+            <h1 class="app-title">DayOne Choice</h1>
+            <p class="app-subtitle">今日行った「新しい選択」や「行動」を記録しましょう</p>
+        </header>
+
+        <!-- ナビゲーションタブ -->
+        <nav class="app-nav">
+            <button id="tab-form" class="tab-button active">
+                <span>記録を追加</span>
+            </button>
+            <button id="tab-calendar" class="tab-button">
+                <span>これまでの記録</span>
+            </button>
+        </nav>
+
+        <main class="app-main">
+            <!-- 入力フォームエリア（記録を追加） -->
+            <section id="view-form" class="app-view active">
+                <div class="card">
+                    <h2 id="form-title" class="section-title">新しい記録を追加</h2>
+                    <form id="record-form">
+                        <div class="form-group">
+                            <label for="input-date">日付</label>
+                            <input type="date" id="input-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-title">タイトル</label>
+                            <input type="text" id="input-title" placeholder="例：いつもと違う通勤ルートを通った" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="input-reason">選択した理由</label>
+                            <input type="text" id="input-reason" placeholder="例：新しい発見や刺激が欲しかったため" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="input-detail">詳細（何をしたか）</label>
+                            <textarea id="input-detail" rows="3" placeholder="例：裏通りの静かな住宅街を歩き、今まで知らなかった小さなカフェを見つけた。" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="input-learning">学び・気付き</label>
+                            <textarea id="input-learning" rows="2" placeholder="例：少し行動を変えるだけで、日常には新鮮な発見が溢れていると感じた。" required></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" id="btn-cancel-edit" class="btn-cancel" style="display: none;">キャンセル</button>
+                            <button type="submit" id="btn-submit-record" class="btn-submit">
+                                <span id="submit-text">記録を保存する</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 記録一覧エリア（カレンダー形式） -->
+            <section id="view-calendar" class="app-view">
+                <!-- カレンダー表示カード -->
+                <div class="card calendar-card">
+                    <div class="calendar-header">
+                        <button id="prev-month" class="btn-calendar-nav" aria-label="前月へ">&lsaquo;</button>
+                        <span id="calendar-current-month" class="calendar-current-month">2026年07月</span>
+                        <button id="next-month" class="btn-calendar-nav" aria-label="次月へ">&rsaquo;</button>
+                    </div>
+                    
+                    <div class="calendar-weekdays">
+                        <div>日</div>
+                        <div>月</div>
+                        <div>火</div>
+                        <div>水</div>
+                        <div>木</div>
+                        <div>金</div>
+                        <div>土</div>
+                    </div>
+                    
+                    <div id="calendar-days" class="calendar-days">
+                        <!-- JavaScriptで日付が生成されます -->
+                    </div>
+                </div>
+
+                <!-- 選択した日付の記録表示エリア -->
+                <div class="selected-day-section">
+                    <h3 id="selected-date-title" class="selected-date-title">日付を選択してください</h3>
+                    <div id="selected-records-list" class="records-list">
+                        <!-- 選択日の記録がJavaScriptで動的に追加されます -->
+                        <div class="empty-state">
+                            <p>カレンダーで日付を選択すると、その日の記録が表示されます。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
